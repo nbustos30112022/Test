@@ -63,6 +63,15 @@
       justify-content: center;
       padding: 14px;
       overflow-x: hidden;
+      transition: background-color 0.35s ease;
+    }
+
+    body.flash-correct {
+      background-color: #041811;
+    }
+
+    body.flash-wrong {
+      background-color: #1c0709;
     }
 
     .app-shell {
@@ -71,7 +80,7 @@
       position: relative;
     }
 
-    /* Top Bar: Wiki Status & Language Switcher */
+    /* Top Bar */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -345,6 +354,19 @@
       padding: 5px 10px;
       text-align: center;
       position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .stat-pill.pulse-win {
+      transform: scale(1.12);
+      border-color: var(--green-bright);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.6);
+    }
+
+    .stat-pill.pulse-loss {
+      transform: scale(0.94);
+      border-color: var(--red-bright);
+      box-shadow: 0 0 18px rgba(248, 113, 113, 0.6);
     }
 
     .stat-pill span.lbl {
@@ -440,27 +462,27 @@
     /* Floating score animation */
     .float-delta {
       position: absolute;
-      right: 4px;
-      top: -6px;
+      right: 2px;
+      top: -8px;
       font-family: 'Cinzel', serif;
       font-weight: 900;
-      font-size: 1.4rem;
+      font-size: 1.65rem;
       pointer-events: none;
-      animation: floatUp 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
-      z-index: 20;
+      animation: floatUp 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.98);
+      z-index: 30;
     }
 
     .float-delta.plus { color: var(--green-bright); }
     .float-delta.minus { color: var(--red-bright); }
 
     @keyframes floatUp {
-      0% { opacity: 0; transform: translateY(8px) scale(0.85); }
-      20% { opacity: 1; transform: translateY(-4px) scale(1.12); }
-      100% { opacity: 0; transform: translateY(-36px) scale(1); }
+      0% { opacity: 0; transform: translateY(10px) scale(0.75); }
+      20% { opacity: 1; transform: translateY(-6px) scale(1.25); }
+      100% { opacity: 0; transform: translateY(-44px) scale(1); }
     }
 
-    /* Dark High-Contrast Question Card */
+    /* Dark High-Contrast Question Card + Visual Feedback States */
     .question-card {
       background: linear-gradient(180deg, var(--bg-card-elevated) 0%, var(--bg-card) 100%);
       color: var(--text-main);
@@ -470,6 +492,33 @@
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .question-card.card-correct {
+      border-color: var(--green-bright);
+      box-shadow: 0 0 38px rgba(52, 211, 153, 0.42), var(--shadow);
+      animation: cardCelebrate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .question-card.card-wrong {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 38px rgba(248, 113, 113, 0.42), var(--shadow);
+      animation: cardShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes cardCelebrate {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
     }
 
     .card-meta {
@@ -493,10 +542,10 @@
 
     .wiki-photo-frame {
       width: 100%;
-      height: 160px;
+      height: 165px;
       border-radius: 12px;
       border: 1px solid rgba(251, 191, 36, 0.25);
-      background: #08090c;
+      background: radial-gradient(circle, #1e222d 0%, #0b0d12 100%);
       margin-bottom: 14px;
       overflow: hidden;
       display: flex;
@@ -509,6 +558,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      background-color: rgba(248, 250, 252, 0.08);
       transition: opacity 0.3s ease;
     }
 
@@ -522,7 +572,7 @@
 
     .event-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 700;
       line-height: 1.28;
       color: #ffffff;
@@ -530,9 +580,9 @@
     }
 
     .event-hint {
-      font-size: 1.03rem;
+      font-size: 1.05rem;
       color: var(--text-soft);
-      line-height: 1.4;
+      line-height: 1.42;
       margin-bottom: 15px;
     }
 
@@ -567,7 +617,7 @@
       justify-content: center;
       gap: 4px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
-      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     }
 
     .choice-btn:active:not(:disabled) {
@@ -576,7 +626,21 @@
 
     .choice-btn:disabled {
       cursor: default;
-      opacity: 0.6;
+      opacity: 0.45;
+    }
+
+    .choice-btn.chosen-correct {
+      opacity: 1 !important;
+      background: linear-gradient(180deg, #059669 0%, #064e3b 100%);
+      border-color: var(--green-bright);
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.45);
+    }
+
+    .choice-btn.chosen-wrong {
+      opacity: 1 !important;
+      background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
+      border-color: var(--red-bright);
+      box-shadow: 0 0 20px rgba(248, 113, 113, 0.45);
     }
 
     .choice-dir {
@@ -597,20 +661,27 @@
     /* Result Banner */
     .result-panel {
       margin-top: 14px;
-      border-radius: 12px;
-      padding: 13px 14px;
+      border-radius: 14px;
+      padding: 15px 16px;
       color: #ffffff;
-      animation: fadeIn 0.25s ease;
+      animation: resultPop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes resultPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .result-panel.correct {
-      background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
-      border: 1.5px solid var(--green-bright);
+      background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
+      border: 2px solid var(--green-bright);
+      box-shadow: 0 10px 28px rgba(5, 150, 105, 0.45);
     }
 
     .result-panel.wrong {
-      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
-      border: 1.5px solid var(--red-bright);
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      border: 2px solid var(--red-bright);
+      box-shadow: 0 10px 28px rgba(220, 38, 38, 0.45);
     }
 
     .result-header {
@@ -618,16 +689,27 @@
       justify-content: space-between;
       align-items: center;
       font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 5px;
+      font-weight: 900;
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .exact-year-pill {
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+      white-space: nowrap;
     }
 
     .result-fact {
-      font-size: 0.96rem;
-      line-height: 1.38;
+      font-size: 0.98rem;
+      line-height: 1.4;
       color: #f8fafc;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .result-actions {
@@ -664,7 +746,7 @@
       border: none;
       border-radius: 9px;
       font-family: 'Cinzel', serif;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 900;
       cursor: pointer;
     }
@@ -680,11 +762,6 @@
 
     .hidden {
       display: none !important;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
@@ -796,7 +873,7 @@
         </div>
       </div>
 
-      <article class="question-card">
+      <article class="question-card" id="question-card">
         <div class="card-meta">
           <span id="card-category">Ciencia</span>
           <span class="source-tag" id="card-counter">Hito #1</span>
@@ -824,8 +901,8 @@
 
         <div id="result-panel" class="result-panel hidden">
           <div class="result-header">
-            <span id="result-badge">¡Correcto! +1 pt</span>
-            <span id="result-exact-year">1440</span>
+            <span id="result-badge">✓ ¡Correcto! +1 pt</span>
+            <span class="exact-year-pill" id="result-exact-year">1440</span>
           </div>
           <p class="result-fact" id="result-fact">Gutenberg desarrolló su imprenta alrededor del año 1440.</p>
           <div class="result-actions">
@@ -1019,661 +1096,4 @@
         year: 1989,
         wiki: { es: "World_Wide_Web", en: "World_Wide_Web" },
         es: { cat: "Informática", title: "Propuesta inicial de la World Wide Web", hint: "Tim Berners-Lee diseña el sistema de hipertexto en el CERN.", fact: "Berners-Lee redactó la propuesta original en marzo de 1989." },
-        en: { cat: "Computing", title: "Initial proposal of the World Wide Web", hint: "Tim Berners-Lee drafts a hypertext information system at CERN.", fact: "Berners-Lee wrote the original proposal in March 1989." }
-      },
-      {
-        year: 2007,
-        wiki: { es: "IPhone_(1.ª_generación)", en: "IPhone_(1st_generation)" },
-        es: { cat: "Tecnología", title: "Presentación del primer iPhone", hint: "Popularizó los teléfonos inteligentes con pantalla táctil capacitiva.", fact: "Fue presentado por Steve Jobs en enero de 2007." },
-        en: { cat: "Technology", title: "Unveiling of the first iPhone", hint: "Popularized capacitive touchscreen smartphones worldwide.", fact: "Introduced by Steve Jobs in January 2007." }
-      }
-    ];
-
-    const PRIZES = [
-      { threshold: 50, icon: "🥉", es: "Reloj de Bronce", en: "Bronze Timepiece" },
-      { threshold: 100, icon: "🥈", es: "Astrolabio de Plata", en: "Silver Astrolabe" },
-      { threshold: 1000, icon: "👑", es: "Cronómetro Eterno", en: "Eternal Chronometer" }
-    ];
-
-    const UI_STRINGS = {
-      es: {
-        subtitle: "Archivo cronológico infinito impulsado por Wikipedia",
-        rules: "Empiezas con <strong>10 puntos</strong>. Decide si cada hito ocurrió <strong>antes o después</strong> de la fecha indicada. El archivo incorpora nuevas efemérides reales desde <strong>Wikipedia</strong> mientras juegas y desbloquea premios al llegar a <strong>50, 100 y 1000 puntos</strong>.",
-        feedCount: (n) => `Wikipedia: ${n} hitos en archivo`,
-        selectLevel: "Elige tu nivel de inicio",
-        lvl1Num: "Nivel 1", lvl1Name: "Aprendiz",
-        lvl2Num: "Nivel 2", lvl2Name: "Historiador",
-        lvl3Num: "Nivel 3", lvl3Name: "Erudito",
-        startBtn: "Comenzar partida",
-        hudLvl: "Nivel",
-        hudStreak: "Racha",
-        hudPts: "Puntos",
-        nextPrize: (name, pts) => `Próximo premio: <strong>${name} (${pts} pts)</strong>`,
-        allPrizes: "<strong>¡Todos los premios desbloqueados!</strong>",
-        bestScore: (n) => `Récord: ${n}`,
-        prizeUnlockedTitle: "¡Premio Desbloqueado!",
-        prizeUnlockedDesc: (pts, name) => `Alcanzaste ${pts} puntos: ${name}`,
-        counter: (n, isLive) => isLive ? `Wikipedia En Vivo · #${n}` : `Hito #${n}`,
-        imgLoading: "Consultando archivo ilustrado...",
-        imgFallback: "Documento histórico sin fotografía disponible",
-        prompt: "¿Cuándo ocurrió este acontecimiento?",
-        before: "Antes de",
-        after: "Después de",
-        correctBadge: (pts) => `¡Correcto! +${pts} pt${pts > 1 ? 's' : ''}`,
-        wrongBadge: (pts) => `Incorrecto -${pts} pt${pts > 1 ? 's' : ''}`,
-        wikiBtn: "Leer más en Wikipedia ↗",
-        nextBtn: "Siguiente →",
-        goTitle: "Archivo Cerrado",
-        goSubtitle: "Te has quedado sin puntos en la biblioteca",
-        goSummary: (hits, maxPts, lvl) => `Lograste <strong>${hits} aciertos</strong>, un pico de <strong>${maxPts} puntos</strong> y alcanzaste el <strong>Nivel ${lvl}</strong>.`,
-        restartBtn: "Volver a jugar"
-      },
-      en: {
-        subtitle: "Infinite chronological archive powered by Wikipedia",
-        rules: "You start with <strong>10 points</strong>. Decide whether each milestone happened <strong>before or after</strong> the given year. The archive streams new historical milestones from <strong>Wikipedia</strong> as you play and unlocks prizes at <strong>50, 100, and 1000 points</strong>.",
-        feedCount: (n) => `Wikipedia: ${n} milestones loaded`,
-        selectLevel: "Choose your starting level",
-        lvl1Num: "Level 1", lvl1Name: "Apprentice",
-        lvl2Num: "Level 2", lvl2Name: "Historian",
-        lvl3Num: "Level 3", lvl3Name: "Scholar",
-        startBtn: "Start Game",
-        hudLvl: "Level",
-        hudStreak: "Streak",
-        hudPts: "Points",
-        nextPrize: (name, pts) => `Next prize: <strong>${name} (${pts} pts)</strong>`,
-        allPrizes: "<strong>All prizes unlocked!</strong>",
-        bestScore: (n) => `Peak: ${n}`,
-        prizeUnlockedTitle: "Prize Unlocked!",
-        prizeUnlockedDesc: (pts, name) => `You reached ${pts} points: ${name}`,
-        counter: (n, isLive) => isLive ? `Live Wikipedia · #${n}` : `Milestone #${n}`,
-        imgLoading: "Searching illustrated archive...",
-        imgFallback: "Historical record without available photo",
-        prompt: "When did this milestone occur?",
-        before: "Before",
-        after: "After",
-        correctBadge: (pts) => `Correct! +${pts} pt${pts > 1 ? 's' : ''}`,
-        wrongBadge: (pts) => `Incorrect -${pts} pt${pts > 1 ? 's' : ''}`,
-        wikiBtn: "Read more on Wikipedia ↗",
-        nextBtn: "Next →",
-        goTitle: "Archive Closed",
-        goSubtitle: "You ran out of points in the library",
-        goSummary: (hits, maxPts, lvl) => `You scored <strong>${hits} correct answers</strong>, peaked at <strong>${maxPts} points</strong>, and reached <strong>Level ${lvl}</strong>.`,
-        restartBtn: "Play Again"
-      }
-    };
-
-    let state = {
-      lang: 'es',
-      startLevel: 1,
-      level: 1,
-      points: 10,
-      peakPoints: 10,
-      streak: 0,
-      hits: 0,
-      round: 0,
-      allEvents: [...BASE_EVENTS],
-      seenKeys: new Set(BASE_EVENTS.map(e => `${e.year}:${e.wiki.en}`)),
-      deck: [],
-      currentEvent: null,
-      thresholdYear: 0,
-      answered: false,
-      lastResult: null,
-      imageCache: {},
-      unlockedPrizes: new Set(),
-      fetchedDays: new Set(),
-      isFetchingWiki: false
-    };
-
-    try {
-      const saved = JSON.parse(localStorage.getItem('timing_unlocked_prizes') || '[]');
-      saved.forEach(p => state.unlockedPrizes.add(p));
-    } catch (_) {}
-
-    function saveUnlockedPrizes() {
-      try {
-        localStorage.setItem('timing_unlocked_prizes', JSON.stringify([...state.unlockedPrizes]));
-      } catch (_) {}
-    }
-
-    function formatYear(year, lang) {
-      if (year < 0) {
-        const abs = Math.abs(year).toLocaleString(lang === 'es' ? 'es-ES' : 'en-US');
-        return lang === 'es' ? `${abs} a.C.` : `${abs} BCE`;
-      }
-      return String(year);
-    }
-
-    function updateTrophyDisplays() {
-      PRIZES.forEach(p => {
-        const nameEl = document.getElementById(`prize-name-${p.threshold}`);
-        if (nameEl) nameEl.textContent = p[state.lang];
-      });
-
-      document.querySelectorAll('#start-trophies .trophy-slot').forEach(slot => {
-        const threshold = Number(slot.dataset.prize);
-        slot.classList.toggle('unlocked', state.unlockedPrizes.has(threshold));
-      });
-
-      const goContainer = document.getElementById('gameover-trophies');
-      if (goContainer) {
-        goContainer.innerHTML = PRIZES.map(p => {
-          const isUnlocked = state.unlockedPrizes.has(p.threshold);
-          return `
-            <div class="trophy-slot ${isUnlocked ? 'unlocked' : ''}">
-              <span class="trophy-icon">${p.icon}</span>
-              <span class="trophy-pts">${p.threshold} PTS</span>
-              <span class="trophy-name">${p[state.lang]}</span>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    function setLanguage(lang) {
-      state.lang = lang;
-      document.documentElement.lang = lang;
-      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-
-      const t = UI_STRINGS[lang];
-      document.getElementById('txt-subtitle').textContent = t.subtitle;
-      document.getElementById('txt-rules').innerHTML = t.rules;
-      document.getElementById('txt-feed-count').textContent = t.feedCount(state.allEvents.length);
-      document.getElementById('txt-select-level').textContent = t.selectLevel;
-      document.getElementById('lbl-lvl1-num').textContent = t.lvl1Num;
-      document.getElementById('lbl-lvl1-name').textContent = t.lvl1Name;
-      document.getElementById('lbl-lvl2-num').textContent = t.lvl2Num;
-      document.getElementById('lbl-lvl2-name').textContent = t.lvl2Name;
-      document.getElementById('lbl-lvl3-num').textContent = t.lvl3Num;
-      document.getElementById('lbl-lvl3-name').textContent = t.lvl3Name;
-      document.getElementById('btn-start').textContent = t.startBtn;
-
-      document.getElementById('hud-lvl-lbl').textContent = t.hudLvl;
-      document.getElementById('hud-streak-lbl').textContent = t.hudStreak;
-      document.getElementById('hud-pts-lbl').textContent = t.hudPts;
-      document.getElementById('prompt-question').textContent = t.prompt;
-      document.getElementById('lbl-before').textContent = t.before;
-      document.getElementById('lbl-after').textContent = t.after;
-      document.getElementById('btn-wiki-link').textContent = t.wikiBtn;
-      document.getElementById('btn-next').textContent = t.nextBtn;
-
-      document.getElementById('go-title').textContent = t.goTitle;
-      document.getElementById('go-subtitle').textContent = t.goSubtitle;
-      document.getElementById('btn-restart').textContent = t.restartBtn;
-
-      updateTrophyDisplays();
-      updateMilestoneProgress();
-
-      if (state.currentEvent) {
-        renderCurrentCard(false);
-      }
-    }
-
-    function selectStartLevel(lvl) {
-      state.startLevel = lvl;
-      document.querySelectorAll('.level-option').forEach(btn => {
-        btn.classList.toggle('selected', Number(btn.dataset.lvl) === lvl);
-      });
-    }
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    async function harvestWikipediaEvents() {
-      if (state.isFetchingWiki) return;
-      state.isFetchingWiki = true;
-
-      try {
-        let month, day, dayKey;
-        for (let attempt = 0; attempt < 15; attempt++) {
-          month = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
-          day = String(Math.floor(Math.random() * 28) + 1).padStart(2, '0');
-          dayKey = `${month}-${day}`;
-          if (!state.fetchedDays.has(dayKey)) break;
-        }
-        state.fetchedDays.add(dayKey);
-
-        const [resEn, resEs] = await Promise.allSettled([
-          fetch(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/${month}/${day}`),
-          fetch(`https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/${month}/${day}`)
-        ]);
-
-        const newItems = [];
-
-        if (resEs.status === 'fulfilled' && resEs.value.ok) {
-          const dataEs = await resEs.value.json();
-          const eventsEs = shuffleArray(dataEs.events || []).slice(0, 12);
-          for (const ev of eventsEs) {
-            if (!ev.year || !ev.text || !ev.pages || !ev.pages.length) continue;
-            const page = ev.pages[0];
-            const slug = page.titles && page.titles.canonical ? page.titles.canonical : null;
-            if (!slug) continue;
-            const uniqueKey = `${ev.year}:${slug}`;
-            if (state.seenKeys.has(uniqueKey)) continue;
-            state.seenKeys.add(uniqueKey);
-
-            const cleanText = ev.text.replace(/\s+/g, ' ').trim();
-            const titleText = page.titles.normalized || cleanText.slice(0, 72);
-            const thumb = (page.thumbnail && page.thumbnail.source) || null;
-
-            newItems.push({
-              year: Number(ev.year),
-              isLiveWiki: true,
-              preloadedImage: thumb,
-              wiki: { es: slug, en: slug },
-              es: {
-                cat: "Archivo Wikipedia",
-                title: titleText,
-                hint: cleanText.length > 145 ? cleanText.slice(0, 142) + "..." : cleanText,
-                fact: `${cleanText} (${formatYear(Number(ev.year), 'es')}).`
-              },
-              en: {
-                cat: "Wikipedia Archive",
-                title: titleText,
-                hint: cleanText.length > 145 ? cleanText.slice(0, 142) + "..." : cleanText,
-                fact: `${cleanText} (${formatYear(Number(ev.year), 'en')}).`
-              }
-            });
-          }
-        }
-
-        if (resEn.status === 'fulfilled' && resEn.value.ok) {
-          const dataEn = await resEn.value.json();
-          const eventsEn = shuffleArray(dataEn.events || []).slice(0, 12);
-          for (const ev of eventsEn) {
-            if (!ev.year || !ev.text || !ev.pages || !ev.pages.length) continue;
-            const page = ev.pages[0];
-            const slug = page.titles && page.titles.canonical ? page.titles.canonical : null;
-            if (!slug) continue;
-            const uniqueKey = `${ev.year}:${slug}`;
-            if (state.seenKeys.has(uniqueKey)) continue;
-            state.seenKeys.add(uniqueKey);
-
-            const cleanText = ev.text.replace(/\s+/g, ' ').trim();
-            const titleText = page.titles.normalized || cleanText.slice(0, 72);
-            const thumb = (page.thumbnail && page.thumbnail.source) || null;
-
-            newItems.push({
-              year: Number(ev.year),
-              isLiveWiki: true,
-              preloadedImage: thumb,
-              wiki: { es: slug, en: slug },
-              es: {
-                cat: "Archivo Wikipedia",
-                title: titleText,
-                hint: cleanText.length > 145 ? cleanText.slice(0, 142) + "..." : cleanText,
-                fact: `${cleanText} (${formatYear(Number(ev.year), 'es')}).`
-              },
-              en: {
-                cat: "Wikipedia Archive",
-                title: titleText,
-                hint: cleanText.length > 145 ? cleanText.slice(0, 142) + "..." : cleanText,
-                fact: `${cleanText} (${formatYear(Number(ev.year), 'en')}).`
-              }
-            });
-          }
-        }
-
-        if (newItems.length > 0) {
-          state.allEvents.push(...newItems);
-          state.deck.unshift(...shuffleArray(newItems));
-          document.getElementById('txt-feed-count').textContent = UI_STRINGS[state.lang].feedCount(state.allEvents.length);
-        }
-      } catch (_) {
-        // Silent fallback to curated deck if offline
-      } finally {
-        state.isFetchingWiki = false;
-      }
-    }
-
-    function computeThresholdYear(actualYear, level) {
-      const absY = Math.abs(actualYear);
-      let spread;
-      if (absY >= 100000) {
-        spread = level === 1 ? 150000 : level === 2 ? 80000 : 40000;
-      } else if (absY >= 1000) {
-        spread = level === 1 ? 900 : level === 2 ? 450 : 200;
-      } else if (actualYear < 1500) {
-        spread = level === 1 ? 120 : level === 2 ? 65 : 30;
-      } else if (actualYear < 1900) {
-        spread = level === 1 ? 45 : level === 2 ? 22 : 10;
-      } else {
-        spread = level === 1 ? 18 : level === 2 ? 10 : 5;
-      }
-
-      const direction = Math.random() < 0.5 ? -1 : 1;
-      const jitter = Math.max(1, Math.round(spread * (0.65 + Math.random() * 0.55)));
-      let candidate = actualYear + direction * jitter;
-      if (candidate === 0) candidate = direction > 0 ? 1 : -1;
-      if (candidate === actualYear) candidate += direction;
-      return candidate;
-    }
-
-    function startGame() {
-      state.level = state.startLevel;
-      state.points = 10;
-      state.peakPoints = 10;
-      state.streak = 0;
-      state.hits = 0;
-      state.round = 0;
-      state.deck = shuffleArray(state.allEvents);
-
-      document.getElementById('prize-toast').classList.add('hidden');
-      document.getElementById('screen-start').classList.add('hidden');
-      document.getElementById('screen-gameover').classList.add('hidden');
-      document.getElementById('screen-game').classList.remove('hidden');
-
-      updateHUD();
-      updateMilestoneProgress();
-      harvestWikipediaEvents();
-      nextQuestion();
-    }
-
-    function updateHUD() {
-      document.getElementById('hud-level').textContent = state.level;
-      document.getElementById('hud-streak').textContent = state.streak;
-      document.getElementById('hud-points').textContent = state.points;
-    }
-
-    function updateMilestoneProgress() {
-      const t = UI_STRINGS[state.lang];
-      document.getElementById('txt-best-score').textContent = t.bestScore(state.peakPoints);
-
-      const nextPrize = PRIZES.find(p => state.points < p.threshold);
-      const fillEl = document.getElementById('prize-progress-fill');
-      const labelEl = document.getElementById('txt-next-prize');
-
-      if (!nextPrize) {
-        labelEl.innerHTML = t.allPrizes;
-        fillEl.style.width = '100%';
-      } else {
-        labelEl.innerHTML = t.nextPrize(nextPrize[state.lang], nextPrize.threshold);
-        const pct = Math.min(100, Math.max(4, Math.round((state.points / nextPrize.threshold) * 100)));
-        fillEl.style.width = `${pct}%`;
-      }
-    }
-
-    function checkPrizeMilestones() {
-      const t = UI_STRINGS[state.lang];
-      let newlyUnlocked = null;
-
-      for (const p of PRIZES) {
-        if (state.points >= p.threshold && !state.unlockedPrizes.has(p.threshold)) {
-          state.unlockedPrizes.add(p.threshold);
-          newlyUnlocked = p;
-        }
-      }
-
-      if (newlyUnlocked) {
-        saveUnlockedPrizes();
-        updateTrophyDisplays();
-        const toast = document.getElementById('prize-toast');
-        document.getElementById('prize-toast-icon').textContent = newlyUnlocked.icon;
-        document.getElementById('prize-toast-title').textContent = t.prizeUnlockedTitle;
-        document.getElementById('prize-toast-desc').textContent = t.prizeUnlockedDesc(
-          newlyUnlocked.threshold,
-          newlyUnlocked[state.lang]
-        );
-        toast.classList.remove('hidden');
-      }
-    }
-
-    function triggerPointAnimation(delta) {
-      const pill = document.getElementById('points-pill');
-      const badge = document.createElement('div');
-      badge.className = `float-delta ${delta > 0 ? 'plus' : 'minus'}`;
-      badge.textContent = delta > 0 ? `+${delta}` : `${delta}`;
-      pill.appendChild(badge);
-      setTimeout(() => badge.remove(), 1200);
-    }
-
-    async function fetchCommonsFallbackImage(eventObj) {
-      const langData = eventObj[state.lang] || eventObj.en;
-      const rawQuery = (langData && (langData.title || eventObj.wiki.en || eventObj.wiki.es)) || '';
-      const cleanQuery = rawQuery.replace(/_/g, ' ').trim();
-      if (!cleanQuery) return null;
-
-      const params = new URLSearchParams({
-        action: 'query',
-        generator: 'search',
-        gsrnamespace: '6',
-        gsrlimit: '1',
-        prop: 'imageinfo',
-        iiprop: 'url',
-        iiurlwidth: '640',
-        format: 'json',
-        origin: '*',
-        gsrsearch: cleanQuery
-      });
-
-      const res = await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`);
-      if (!res.ok) throw new Error('Commons HTTP error');
-      const data = await res.json();
-      const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-      const info = pages[0] && pages[0].imageinfo && pages[0].imageinfo[0];
-      return (info && (info.thumburl || info.url)) || null;
-    }
-
-    async function loadWikipediaImage(eventObj) {
-      const box = document.getElementById('wiki-image-box');
-      const t = UI_STRINGS[state.lang];
-      const slug = eventObj.wiki[state.lang] || eventObj.wiki.en;
-      const altLang = state.lang === 'es' ? 'en' : 'es';
-      const altSlug = eventObj.wiki[altLang] || slug;
-      const cacheKey = `${state.lang}:${slug}`;
-
-      box.innerHTML = `<div class="wiki-photo-placeholder">${t.imgLoading}</div>`;
-
-      if (state.imageCache[cacheKey] !== undefined) {
-        renderImageIntoBox(box, state.imageCache[cacheKey], t.imgFallback, eventObj);
-        return;
-      }
-
-      if (eventObj.preloadedImage) {
-        state.imageCache[cacheKey] = eventObj.preloadedImage;
-        if (state.currentEvent === eventObj) {
-          renderImageIntoBox(box, eventObj.preloadedImage, t.imgFallback, eventObj);
-        }
-        return;
-      }
-
-      const langsToTry = [
-        { lang: state.lang, slug },
-        { lang: altLang, slug: altSlug }
-      ];
-
-      let imgUrl = null;
-      for (const item of langsToTry) {
-        try {
-          const res = await fetch(
-            `https://${item.lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.slug)}`
-          );
-          if (!res.ok) continue;
-          const data = await res.json();
-          imgUrl =
-            (data.thumbnail && data.thumbnail.source) ||
-            (data.originalimage && data.originalimage.source) ||
-            null;
-          if (imgUrl) break;
-        } catch (_) {
-          // Probar siguiente idioma
-        }
-      }
-
-      if (!imgUrl) {
-        try {
-          imgUrl = await fetchCommonsFallbackImage(eventObj);
-        } catch (_) {
-          imgUrl = null;
-        }
-      }
-
-      state.imageCache[cacheKey] = imgUrl;
-      if (state.currentEvent === eventObj) {
-        renderImageIntoBox(box, imgUrl, t.imgFallback, eventObj);
-      }
-    }
-
-    function renderImageIntoBox(box, url, fallbackText, eventObj = null) {
-      if (!url) {
-        box.innerHTML = `<div class="wiki-photo-placeholder">${fallbackText}</div>`;
-        return;
-      }
-
-      const img = document.createElement('img');
-      img.src = url;
-      img.alt = '';
-      img.loading = 'lazy';
-      img.referrerPolicy = 'no-referrer';
-
-      img.onerror = async () => {
-        if (eventObj && !eventObj._commonsRetried) {
-          eventObj._commonsRetried = true;
-          try {
-            const commonsUrl = await fetchCommonsFallbackImage(eventObj);
-            if (commonsUrl && commonsUrl !== url && state.currentEvent === eventObj) {
-              const cacheKey = `${state.lang}:${eventObj.wiki[state.lang] || eventObj.wiki.en}`;
-              state.imageCache[cacheKey] = commonsUrl;
-              renderImageIntoBox(box, commonsUrl, fallbackText, eventObj);
-              return;
-            }
-          } catch (_) {
-            // Caer al placeholder si falla el reintento
-          }
-        }
-        box.innerHTML = `<div class="wiki-photo-placeholder">${fallbackText}</div>`;
-      };
-
-      box.innerHTML = '';
-      box.appendChild(img);
-    }
-
-    function nextQuestion() {
-      document.getElementById('prize-toast').classList.add('hidden');
-
-      if (state.deck.length <= 6) {
-        harvestWikipediaEvents();
-      }
-      if (state.deck.length === 0) {
-        state.deck = shuffleArray(state.allEvents);
-      }
-
-      state.round += 1;
-      state.currentEvent = state.deck.pop();
-      state.thresholdYear = computeThresholdYear(state.currentEvent.year, state.level);
-      state.answered = false;
-      state.lastResult = null;
-
-      renderCurrentCard(true);
-    }
-
-    function renderCurrentCard(fetchImage) {
-      const ev = state.currentEvent;
-      const langData = ev[state.lang];
-      const t = UI_STRINGS[state.lang];
-
-      document.getElementById('card-category').textContent = langData.cat;
-      document.getElementById('card-counter').textContent = t.counter(state.round, Boolean(ev.isLiveWiki));
-      document.getElementById('event-title').textContent = langData.title;
-      document.getElementById('event-hint').textContent = langData.hint;
-
-      const formattedThreshold = formatYear(state.thresholdYear, state.lang);
-      document.getElementById('year-before').textContent = formattedThreshold;
-      document.getElementById('year-after').textContent = formattedThreshold;
-
-      const btnBefore = document.getElementById('btn-before');
-      const btnAfter = document.getElementById('btn-after');
-      btnBefore.disabled = state.answered;
-      btnAfter.disabled = state.answered;
-
-      const slug = ev.wiki[state.lang] || ev.wiki.en;
-      const wikiHost = ev.isLiveWiki && ev.wiki.es === ev.wiki.en ? 'en' : state.lang;
-      document.getElementById('btn-wiki-link').href = `https://${wikiHost}.wikipedia.org/wiki/${encodeURIComponent(slug)}`;
-
-      const panel = document.getElementById('result-panel');
-      if (state.answered && state.lastResult) {
-        panel.classList.remove('hidden', 'correct', 'wrong');
-        panel.classList.add(state.lastResult.isCorrect ? 'correct' : 'wrong');
-        document.getElementById('result-badge').textContent = state.lastResult.isCorrect
-          ? t.correctBadge(state.lastResult.delta)
-          : t.wrongBadge(Math.abs(state.lastResult.delta));
-        document.getElementById('result-exact-year').textContent = formatYear(ev.year, state.lang);
-        document.getElementById('result-fact').textContent = langData.fact;
-      } else {
-        panel.classList.add('hidden');
-      }
-
-      if (fetchImage) {
-        loadWikipediaImage(ev);
-      }
-    }
-
-    function submitAnswer(choice) {
-      if (state.answered) return;
-      state.answered = true;
-
-      const actualYear = state.currentEvent.year;
-      const isBefore = actualYear < state.thresholdYear;
-      const isCorrect = (choice === 'before' && isBefore) || (choice === 'after' && !isBefore);
-
-      let delta;
-      if (isCorrect) {
-        state.streak += 1;
-        state.hits += 1;
-        delta = state.streak >= 3 ? 2 : 1;
-        state.points += delta;
-        if (state.points > state.peakPoints) {
-          state.peakPoints = state.points;
-        }
-        if (state.hits % 4 === 0 && state.level < 3) {
-          state.level += 1;
-        }
-        checkPrizeMilestones();
-      } else {
-        state.streak = 0;
-        delta = state.level === 3 ? -2 : -1;
-        state.points = Math.max(0, state.points + delta);
-      }
-
-      state.lastResult = { isCorrect, delta };
-      updateHUD();
-      updateMilestoneProgress();
-      triggerPointAnimation(delta);
-      renderCurrentCard(false);
-
-      if (state.points <= 0) {
-        document.getElementById('btn-next').onclick = showGameOver;
-      } else {
-        document.getElementById('btn-next').onclick = nextQuestion;
-      }
-    }
-
-    function showGameOver() {
-      const t = UI_STRINGS[state.lang];
-      document.getElementById('screen-game').classList.add('hidden');
-      document.getElementById('screen-gameover').classList.remove('hidden');
-      document.getElementById('go-hits').textContent = `${state.hits} ✓`;
-      document.getElementById('go-summary').innerHTML = t.goSummary(state.hits, state.peakPoints, state.level);
-      updateTrophyDisplays();
-    }
-
-    function resetToMenu() {
-      state.currentEvent = null;
-      document.getElementById('screen-gameover').classList.add('hidden');
-      document.getElementById('screen-game').classList.add('hidden');
-      document.getElementById('screen-start').classList.remove('hidden');
-      updateTrophyDisplays();
-    }
-
-    // Boot
-    setLanguage('es');
-    harvestWikipediaEvents();
-  </script>
-</body>
-</html>
+        en: { cat: "Computing", title: "Initial proposal of the World Wide Web", hint: "Tim Berners-Lee drafts a hypertext information system at CERN      
